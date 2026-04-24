@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "A customer order from the cafe",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who placed the order" },
+        "items": { "type": "array", "description": "List of items in the order" },
+        "total": { "type": "number", "description": "Total price including service charge" },
+        "status": { "type": "string", "enum": ["pending", "preparing", "ready", "delivered", "cancelled"], "description": "Current status of the order" },
+        "paymentType": { "type": "string", "enum": ["whatsapp", "delivery", "now", "cash", "mbank"], "description": "Method of payment" },
+        "tableNumber": { "type": "string", "description": "Table number if applicable" },
+        "personCount": { "type": "number", "description": "Number of people for service charge calculation" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when the order was created" }
+      },
+      "required": ["userId", "items", "total", "status", "paymentType", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile and role information",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "User role for access control" },
+        "email": { "type": "string", "format": "email", "description": "User email address" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp" }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Collection of customer orders"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of user profiles"
+    }
+  }
+}
